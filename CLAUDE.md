@@ -6,6 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **IMPORTANT:** Before generating any code, ALWAYS first refer to the appropriate documentation files in the `/docs` directory. These documents contain project-specific guidelines, patterns, and requirements that must be followed.
 
+### Available Documentation
+
+- **`docs/data-fetching.md`** - Data fetching patterns, database query guidelines, and user data isolation requirements
+- **`docs/ui.md`** - UI components and styling guidelines
+
 ## Commands
 
 - `npm run dev` - Start development server (http://localhost:3000)
