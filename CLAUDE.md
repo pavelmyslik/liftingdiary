@@ -1,0 +1,20 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+- `npm run dev` - Start development server (http://localhost:3000)
+- `npm run build` - Production build
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+## Architecture
+
+This is a Next.js 16 project using the App Router with React 19 and TypeScript.
+
+**Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS v4
+
+**Path alias:** `@/*` maps to project root (e.g., `@/app/page`)
+
+**Styling:** Tailwind CSS with Geist font family (sans and mono variants available via CSS variables `--font-geist-sans` and `--font-geist-mono`)
