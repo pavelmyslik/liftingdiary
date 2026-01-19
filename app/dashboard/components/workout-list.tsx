@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Dumbbell, Clock, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,7 +42,9 @@ export function WorkoutList({ workouts }: WorkoutListProps) {
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Add a workout to get started
           </p>
-          <Button className="mt-4">Add Workout</Button>
+          <Button asChild className="mt-4">
+            <Link href="/dashboard/workout/new">Add Workout</Link>
+          </Button>
         </CardContent>
       </Card>
     );

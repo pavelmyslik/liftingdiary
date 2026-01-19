@@ -63,3 +63,19 @@ export async function getWorkoutsByDate(userId: string, date: Date) {
 export type WorkoutWithExercises = Awaited<
   ReturnType<typeof getWorkoutsByDate>
 >[number];
+
+export async function createWorkout(
+  userId: string,
+  data: { name?: string; startedAt: Date }
+) {
+  const result = await db
+    .insert(workouts)
+    .values({
+      userId,
+      name: data.name || null,
+      startedAt: data.startedAt,
+    })
+    .returning();
+
+  return result[0];
+}

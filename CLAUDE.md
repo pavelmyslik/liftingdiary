@@ -8,7 +8,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Available Documentation
 
+- **`docs/auth.md`** - Authentication guidelines using Clerk
 - **`docs/data-fetching.md`** - Data fetching patterns, database query guidelines, and user data isolation requirements
+- **`docs/data-mutations.md`** - Data mutation patterns, server actions, Zod validation, and Drizzle ORM helpers
 - **`docs/ui.md`** - UI components and styling guidelines
 
 ## Commands
