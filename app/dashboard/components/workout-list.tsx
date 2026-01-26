@@ -56,41 +56,42 @@ export function WorkoutList({ workouts }: WorkoutListProps) {
         const isCompleted = workout.completedAt !== null;
 
         return (
-          <Card
-            key={workout.id}
-            className={cn(
-              "cursor-pointer transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900",
-              isCompleted && "border-green-200 dark:border-green-900"
-            )}
-          >
-            <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-2">
-                  <Dumbbell className="h-5 w-5 text-zinc-500 dark:text-zinc-400" />
-                  {workout.name || "Workout"}
-                </CardTitle>
-                {isCompleted && (
-                  <span className="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                    Completed
-                  </span>
-                )}
-              </div>
-              <CardDescription className="flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {formatDuration(workout.startedAt, workout.completedAt)}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-0">
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {workout.exercises.length > 0
-                    ? workout.exercises.join(" · ")
-                    : "No exercises"}
-                </p>
-                <ChevronRight className="h-5 w-5 text-zinc-400 dark:text-zinc-500" />
-              </div>
-            </CardContent>
-          </Card>
+          <Link key={workout.id} href={`/dashboard/workouts/${workout.id}`}>
+            <Card
+              className={cn(
+                "cursor-pointer transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900",
+                isCompleted && "border-green-200 dark:border-green-900"
+              )}
+            >
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center gap-2">
+                    <Dumbbell className="h-5 w-5 text-zinc-500 dark:text-zinc-400" />
+                    {workout.name || "Workout"}
+                  </CardTitle>
+                  {isCompleted && (
+                    <span className="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                      Completed
+                    </span>
+                  )}
+                </div>
+                <CardDescription className="flex items-center gap-1">
+                  <Clock className="h-3 w-3" />
+                  {formatDuration(workout.startedAt, workout.completedAt)}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                    {workout.exercises.length > 0
+                      ? workout.exercises.join(" · ")
+                      : "No exercises"}
+                  </p>
+                  <ChevronRight className="h-5 w-5 text-zinc-400 dark:text-zinc-500" />
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         );
       })}
     </div>

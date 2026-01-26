@@ -79,3 +79,29 @@ export async function createWorkout(
 
   return result[0];
 }
+
+export async function getWorkoutById(userId: string, workoutId: number) {
+  const result = await db
+    .select()
+    .from(workouts)
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)));
+
+  return result[0] ?? null;
+}
+
+export async function updateWorkout(
+  userId: string,
+  workoutId: number,
+  data: { name?: string | null; startedAt?: Date }
+) {
+  const result = await db
+    .update(workouts)
+    .set({
+      ...data,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+    .returning();
+
+  return result[0] ?? null;
+}
