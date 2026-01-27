@@ -8,6 +8,7 @@ import {
   SignedOut,
   UserButton,
 } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
@@ -43,14 +44,10 @@ export default function RootLayout({
               <ThemeToggle />
               <SignedOut>
                 <SignInButton mode="modal" forceRedirectUrl="/dashboard">
-                  <button className="px-4 py-2 rounded-md bg-zinc-900 text-white hover:bg-zinc-800 transition-colors dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200">
-                    Sign In
-                  </button>
+                  <Button>Sign In</Button>
                 </SignInButton>
                 <SignUpButton mode="modal" forceRedirectUrl="/dashboard">
-                  <button className="px-4 py-2 rounded-md border border-zinc-300 hover:bg-zinc-100 transition-colors dark:border-zinc-700 dark:hover:bg-zinc-800">
-                    Sign Up
-                  </button>
+                  <Button variant="outline">Sign Up</Button>
                 </SignUpButton>
               </SignedOut>
               <SignedIn>
