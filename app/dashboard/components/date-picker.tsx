@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
@@ -17,19 +18,21 @@ interface DatePickerProps {
 }
 
 export function DatePicker({ selectedDate }: DatePickerProps) {
+  const [open, setOpen] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
 
   function handleDateSelect(newDate: Date | undefined) {
     if (!newDate) return;
 
+    setOpen(false);
     const params = new URLSearchParams(searchParams.toString());
     params.set("date", format(newDate, "yyyy-MM-dd"));
     router.push(`/dashboard?${params.toString()}`);
   }
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
           variant="outline"

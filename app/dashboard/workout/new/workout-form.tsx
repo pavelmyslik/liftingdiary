@@ -16,10 +16,14 @@ import {
 import { cn } from "@/lib/utils";
 import { createWorkout } from "./actions";
 
-export function WorkoutForm() {
+interface WorkoutFormProps {
+  defaultDate?: Date;
+}
+
+export function WorkoutForm({ defaultDate }: WorkoutFormProps) {
   const router = useRouter();
   const [name, setName] = useState("");
-  const [date, setDate] = useState<Date>(new Date());
+  const [date, setDate] = useState<Date>(defaultDate ?? new Date());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

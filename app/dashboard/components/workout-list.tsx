@@ -13,6 +13,7 @@ import type { WorkoutWithExercises } from "@/data/workouts";
 
 interface WorkoutListProps {
   workouts: WorkoutWithExercises[];
+  selectedDate: Date;
 }
 
 function formatDuration(startedAt: Date, completedAt: Date | null): string {
@@ -30,7 +31,11 @@ function formatDuration(startedAt: Date, completedAt: Date | null): string {
   return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
 }
 
-export function WorkoutList({ workouts }: WorkoutListProps) {
+export function WorkoutList({ workouts, selectedDate }: WorkoutListProps) {
+  const year = selectedDate.getFullYear();
+  const month = String(selectedDate.getMonth() + 1).padStart(2, "0");
+  const day = String(selectedDate.getDate()).padStart(2, "0");
+  const dateParam = `${year}-${month}-${day}`;
   if (workouts.length === 0) {
     return (
       <Card className="py-12">
@@ -43,7 +48,7 @@ export function WorkoutList({ workouts }: WorkoutListProps) {
             Add a workout to get started
           </p>
           <Button asChild className="mt-4">
-            <Link href="/dashboard/workout/new">Add Workout</Link>
+            <Link href={`/dashboard/workout/new?date=${dateParam}`}>Add Workout</Link>
           </Button>
         </CardContent>
       </Card>
@@ -94,6 +99,10 @@ export function WorkoutList({ workouts }: WorkoutListProps) {
           </Link>
         );
       })}
+
+      <Button asChild className="w-full">
+        <Link href={`/dashboard/workout/new?date=${dateParam}`}>Add Workout</Link>
+      </Button>
     </div>
   );
 }

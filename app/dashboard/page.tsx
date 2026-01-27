@@ -56,7 +56,7 @@ export default async function DashboardPage({
           </p>
         </div>
 
-        <WorkoutList workouts={workouts} />
+        <WorkoutList workouts={workouts} selectedDate={selectedDate} />
       </main>
     </div>
   );
