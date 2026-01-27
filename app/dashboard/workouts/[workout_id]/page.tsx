@@ -10,7 +10,7 @@ export default async function EditWorkoutPage({ params }: { params: Params }) {
   const { userId } = await auth();
 
   if (!userId) {
-    redirect("/sign-in");
+    redirect("/");
   }
 
   const { workout_id } = await params;
