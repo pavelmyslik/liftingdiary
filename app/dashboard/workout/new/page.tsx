@@ -7,7 +7,7 @@ export default async function NewWorkoutPage() {
   const { userId } = await auth();
 
   if (!userId) {
-    redirect("/sign-in");
+    redirect("/");
   }
 
   return (
